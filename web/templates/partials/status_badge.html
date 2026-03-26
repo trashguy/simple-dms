@@ -1,0 +1,18 @@
+{{define "status_badge"}}
+<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
+    {{- if eq . "draft"}} bg-gray-100 text-gray-700
+    {{- else if eq . "in_review"}} bg-yellow-100 text-yellow-800
+    {{- else if eq . "approved"}} bg-green-100 text-green-800
+    {{- else if eq . "superseded"}} bg-blue-100 text-blue-800
+    {{- else if eq . "archived"}} bg-gray-100 text-gray-600
+    {{- else}} bg-gray-100 text-gray-700
+    {{- end}}">
+    {{- if eq . "draft"}}Draft
+    {{- else if eq . "in_review"}}In Review
+    {{- else if eq . "approved"}}Approved
+    {{- else if eq . "superseded"}}Superseded
+    {{- else if eq . "archived"}}Archived
+    {{- else}}{{.}}
+    {{- end -}}
+</span>
+{{end}}

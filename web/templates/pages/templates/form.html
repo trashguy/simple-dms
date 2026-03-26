@@ -1,0 +1,125 @@
+{{template "base" .}}
+
+{{define "title"}}{{if .Data.IsEdit}}Edit Template{{else}}New Template{{end}} - Simple DMS{{end}}
+
+{{define "content"}}
+<div class="space-y-6">
+    <!-- Breadcrumb -->
+    <nav class="flex" aria-label="Breadcrumb">
+        <ol class="flex items-center space-x-2 text-sm text-gray-500">
+            <li><a href="/templates" class="hover:text-gray-700">Templates</a></li>
+            <li><span class="mx-1">/</span></li>
+            <li class="text-gray-900 font-medium">{{if .Data.IsEdit}}Edit{{else}}New{{end}}</li>
+        </ol>
+    </nav>
+
+    <h1 class="text-2xl font-bold text-gray-900">{{if .Data.IsEdit}}Edit Template{{else}}Create New Template{{end}}</h1>
+
+    <form method="POST"
+          action="{{if .Data.IsEdit}}/templates/{{.Data.Template.ID}}{{else}}/templates{{end}}"
+          class="space-y-6">
+
+        <!-- Template Metadata -->
+        <div class="bg-white shadow rounded-lg p-6">
+            <div class="space-y-4 max-w-lg">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700">Template Name</label>
+                    <input type="text" name="name" id="name" required
+                           value="{{if .Data.IsEdit}}{{.Data.Template.Name}}{{end}}"
+                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm px-3 py-2 border"
+                           placeholder="e.g. Standard SOP Template">
+                </div>
+
+                <div>
+                    <label for="doc_type" class="block text-sm font-medium text-gray-700">Document Type</label>
+                    <select name="doc_type" id="doc_type" required
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm px-3 py-2 border">
+                        <option value="">Select type...</option>
+                        <option value="sop" {{if and .Data.IsEdit (eq .Data.Template.DocType "sop")}}selected{{end}}>SOP</option>
+                        <option value="runbook" {{if and .Data.IsEdit (eq .Data.Template.DocType "runbook")}}selected{{end}}>Runbook</option>
+                        <option value="dr" {{if and .Data.IsEdit (eq .Data.Template.DocType "dr")}}selected{{end}}>DR</option>
+                        <option value="policy" {{if and .Data.IsEdit (eq .Data.Template.DocType "policy")}}selected{{end}}>Policy</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center">
+                    <input type="checkbox" name="is_default" id="is_default" value="true"
+                           {{if and .Data.IsEdit .Data.Template.IsDefault}}checked{{end}}
+                           class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                    <label for="is_default" class="ml-2 text-sm text-gray-700">Set as default template for this document type</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Markdown Editor -->
+        <div class="bg-white shadow rounded-lg">
+            <div class="border-b border-gray-200">
+                <nav class="flex -mb-px" id="tpl-editor-tabs">
+                    <button type="button"
+                            onclick="showTplTab('write')"
+                            id="tpl-tab-write"
+                            class="border-b-2 border-blue-500 py-3 px-6 text-sm font-medium text-blue-600">
+                        Write
+                    </button>
+                    <button type="button"
+                            onclick="showTplTab('preview')"
+                            id="tpl-tab-preview"
+                            class="border-b-2 border-transparent py-3 px-6 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">
+                        Preview
+                    </button>
+                </nav>
+            </div>
+            <div class="p-6">
+                <div id="tpl-write-pane">
+                    <textarea name="content" id="tpl-editor-content" rows="20"
+                              hx-post="/ui/preview-markdown"
+                              hx-trigger="input changed delay:500ms"
+                              hx-target="#tpl-preview-pane"
+                              class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm font-mono px-3 py-2 border"
+                              placeholder="Write your template content in Markdown...">{{if .Data.IsEdit}}{{.Data.Template.Content}}{{end}}</textarea>
+                </div>
+                <div id="tpl-preview-pane" class="hidden prose prose-blue max-w-none min-h-[20rem]">
+                    <p class="text-gray-400 italic">Start writing to see a preview...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="flex items-center justify-end space-x-3">
+            <a href="/templates"
+               class="inline-flex items-center rounded-md bg-white px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+                Cancel
+            </a>
+            <button type="submit"
+                    class="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500">
+                {{if .Data.IsEdit}}Save Changes{{else}}Create Template{{end}}
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+function showTplTab(tab) {
+    const writePane = document.getElementById('tpl-write-pane');
+    const previewPane = document.getElementById('tpl-preview-pane');
+    const tabWrite = document.getElementById('tpl-tab-write');
+    const tabPreview = document.getElementById('tpl-tab-preview');
+
+    if (tab === 'write') {
+        writePane.classList.remove('hidden');
+        previewPane.classList.add('hidden');
+        tabWrite.classList.add('border-blue-500', 'text-blue-600');
+        tabWrite.classList.remove('border-transparent', 'text-gray-500');
+        tabPreview.classList.remove('border-blue-500', 'text-blue-600');
+        tabPreview.classList.add('border-transparent', 'text-gray-500');
+    } else {
+        writePane.classList.add('hidden');
+        previewPane.classList.remove('hidden');
+        tabPreview.classList.add('border-blue-500', 'text-blue-600');
+        tabPreview.classList.remove('border-transparent', 'text-gray-500');
+        tabWrite.classList.remove('border-blue-500', 'text-blue-600');
+        tabWrite.classList.add('border-transparent', 'text-gray-500');
+    }
+}
+</script>
+{{end}}

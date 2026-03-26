@@ -1,0 +1,1515 @@
+basePath: /
+definitions:
+  github_com_trashguy_simple-dms_internal_domain.DocumentStatus:
+    enum:
+    - draft
+    - in_review
+    - approved
+    - superseded
+    - archived
+    type: string
+    x-enum-varnames:
+    - DocumentStatusDraft
+    - DocumentStatusInReview
+    - DocumentStatusApproved
+    - DocumentStatusSuperseded
+    - DocumentStatusArchived
+  github_com_trashguy_simple-dms_internal_domain.DocumentType:
+    enum:
+    - sop
+    - runbook
+    - dr
+    - policy
+    type: string
+    x-enum-varnames:
+    - DocumentTypeSOP
+    - DocumentTypeRunbook
+    - DocumentTypeDR
+    - DocumentTypePolicy
+  internal_handler.apiKeyCreateRequest:
+    properties:
+      expires_in_days:
+        type: integer
+      name:
+        type: string
+      scopes:
+        items:
+          type: string
+        type: array
+      user_id:
+        type: string
+    type: object
+  internal_handler.apiKeyResponse:
+    properties:
+      created_at:
+        type: string
+      expires_at:
+        type: string
+      id:
+        type: string
+      key:
+        description: only returned on creation
+        type: string
+      key_prefix:
+        type: string
+      name:
+        type: string
+      scopes:
+        items:
+          type: string
+        type: array
+      user_id:
+        type: string
+    type: object
+  internal_handler.approvalDetailResponse:
+    properties:
+      created_at:
+        type: string
+      diff_from_ver:
+        type: integer
+      document_id:
+        type: string
+      id:
+        type: string
+      requested_by:
+        type: string
+      status:
+        type: string
+      version_number:
+        type: integer
+      votes:
+        items:
+          $ref: '#/definitions/internal_handler.voteResponse'
+        type: array
+    type: object
+  internal_handler.approvalResponse:
+    properties:
+      created_at:
+        type: string
+      diff_from_ver:
+        type: integer
+      document_id:
+        type: string
+      id:
+        type: string
+      requested_by:
+        type: string
+      status:
+        type: string
+      version_number:
+        type: integer
+    type: object
+  internal_handler.contentResponse:
+    properties:
+      content:
+        type: string
+    type: object
+  internal_handler.createDocumentRequest:
+    properties:
+      content:
+        type: string
+      ou_id:
+        type: string
+      ou_slug:
+        type: string
+      title:
+        type: string
+      type:
+        $ref: '#/definitions/github_com_trashguy_simple-dms_internal_domain.DocumentType'
+    type: object
+  internal_handler.createOURequest:
+    properties:
+      name:
+        type: string
+      parent_id:
+        type: string
+      slug:
+        type: string
+    type: object
+  internal_handler.createTemplateRequest:
+    properties:
+      content:
+        type: string
+      created_by:
+        type: string
+      document_type:
+        type: string
+      is_default:
+        type: boolean
+      name:
+        type: string
+    type: object
+  internal_handler.documentResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        type: string
+      current_version:
+        type: integer
+      document_number:
+        type: string
+      id:
+        type: string
+      ou_id:
+        type: string
+      status:
+        $ref: '#/definitions/github_com_trashguy_simple-dms_internal_domain.DocumentStatus'
+      title:
+        type: string
+      type:
+        $ref: '#/definitions/github_com_trashguy_simple-dms_internal_domain.DocumentType'
+      updated_at:
+        type: string
+    type: object
+  internal_handler.ouResponse:
+    properties:
+      created_at:
+        type: string
+      depth:
+        type: integer
+      id:
+        type: string
+      name:
+        type: string
+      parent_id:
+        type: string
+      path:
+        type: string
+      slug:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  internal_handler.ruleCreateRequest:
+    properties:
+      approver_group:
+        type: string
+      document_type:
+        type: string
+      min_approvals:
+        type: integer
+      ou_id:
+        type: string
+    type: object
+  internal_handler.ruleResponse:
+    properties:
+      approver_group:
+        type: string
+      created_at:
+        type: string
+      document_type:
+        type: string
+      id:
+        type: string
+      min_approvals:
+        type: integer
+      ou_id:
+        type: string
+    type: object
+  internal_handler.templateContentResponse:
+    properties:
+      content:
+        type: string
+      id:
+        type: string
+    type: object
+  internal_handler.templateResponse:
+    properties:
+      content_hash:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: string
+      document_type:
+        type: string
+      id:
+        type: string
+      is_default:
+        type: boolean
+      name:
+        type: string
+      s3_key:
+        type: string
+      updated_at:
+        type: string
+      version:
+        type: integer
+    type: object
+  internal_handler.updateContentRequest:
+    properties:
+      change_note:
+        type: string
+      content:
+        type: string
+    type: object
+  internal_handler.updateOURequest:
+    properties:
+      name:
+        type: string
+      slug:
+        type: string
+    type: object
+  internal_handler.updateTemplateRequest:
+    properties:
+      content:
+        type: string
+      is_default:
+        type: boolean
+      name:
+        type: string
+    type: object
+  internal_handler.versionResponse:
+    properties:
+      change_note:
+        type: string
+      content_hash:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: string
+      document_id:
+        type: string
+      id:
+        type: string
+      size_bytes:
+        type: integer
+      version_number:
+        type: integer
+    type: object
+  internal_handler.voteResponse:
+    properties:
+      comment:
+        type: string
+      created_at:
+        type: string
+      decision:
+        type: string
+      id:
+        type: string
+      reviewer_id:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@simple-dms.io
+    name: API Support
+  description: Document Management System API for managing SOPs, runbooks, DR docs,
+    and other QMS documents.
+  license:
+    name: Proprietary
+  termsOfService: http://swagger.io/terms/
+  title: Simple DMS API
+  version: "1.0"
+paths:
+  /api/v1/api-keys:
+    get:
+      description: Returns all active (non-revoked) API keys
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_handler.apiKeyResponse'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: List API keys
+      tags:
+      - api-keys
+    post:
+      consumes:
+      - application/json
+      description: Generates a new API key for programmatic access
+      parameters:
+      - description: API key to create
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler.apiKeyCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/internal_handler.apiKeyResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create an API key
+      tags:
+      - api-keys
+  /api/v1/api-keys/{id}:
+    delete:
+      description: Revokes an active API key by ID
+      parameters:
+      - description: API key UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Revoke an API key
+      tags:
+      - api-keys
+  /api/v1/approval-rules:
+    get:
+      consumes:
+      - application/json
+      description: Returns approval rules, optionally filtered by OU and document
+        type
+      parameters:
+      - description: Filter by organizational unit UUID
+        in: query
+        name: ou_id
+        type: string
+      - description: Filter by document type
+        in: query
+        name: type
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_handler.ruleResponse'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: List approval rules
+      tags:
+      - approval-rules
+    post:
+      consumes:
+      - application/json
+      description: Creates a new approval rule for an organizational unit and document
+        type
+      parameters:
+      - description: Approval rule to create
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler.ruleCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/internal_handler.ruleResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create an approval rule
+      tags:
+      - approval-rules
+  /api/v1/approval-rules/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Deletes an approval rule by ID
+      parameters:
+      - description: Approval rule UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Delete an approval rule
+      tags:
+      - approval-rules
+    put:
+      consumes:
+      - application/json
+      description: Updates the min_approvals and approver_group of an existing approval
+        rule
+      parameters:
+      - description: Approval rule UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Fields to update
+        in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Update an approval rule
+      tags:
+      - approval-rules
+  /api/v1/approvals/pending:
+    get:
+      consumes:
+      - application/json
+      description: Returns all pending approval requests for the current user's groups
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_handler.approvalResponse'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: List pending approvals
+      tags:
+      - approvals
+  /api/v1/documents:
+    get:
+      description: Returns a filtered, paginated list of documents
+      parameters:
+      - description: Search query
+        in: query
+        name: q
+        type: string
+      - description: Organizational unit UUID
+        in: query
+        name: ou_id
+        type: string
+      - description: Document type filter
+        in: query
+        name: type
+        type: string
+      - description: Document status filter
+        in: query
+        name: status
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Results per page
+        in: query
+        name: per_page
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_handler.documentResponse'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: List documents
+      tags:
+      - documents
+    post:
+      consumes:
+      - application/json
+      description: Creates a new document as a draft with initial content
+      parameters:
+      - description: Document creation request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler.createDocumentRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/internal_handler.documentResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create a new document
+      tags:
+      - documents
+  /api/v1/documents/{id}:
+    delete:
+      description: Deletes a document by its UUID
+      parameters:
+      - description: Document UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Delete a document
+      tags:
+      - documents
+    get:
+      description: Returns a single document by its UUID
+      parameters:
+      - description: Document UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_handler.documentResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get a document by ID
+      tags:
+      - documents
+  /api/v1/documents/{id}/approval:
+    get:
+      consumes:
+      - application/json
+      description: Returns the active approval request and votes for a document
+      parameters:
+      - description: Document UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_handler.approvalDetailResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get approval status
+      tags:
+      - approvals
+  /api/v1/documents/{id}/approve:
+    post:
+      consumes:
+      - application/json
+      description: Casts an approval vote on a document under review
+      parameters:
+      - description: Document UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Optional comment
+        in: body
+        name: body
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Approve a document
+      tags:
+      - approvals
+  /api/v1/documents/{id}/cancel-review:
+    post:
+      consumes:
+      - application/json
+      description: Cancels an active approval review for a document
+      parameters:
+      - description: Document UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Cancel a review
+      tags:
+      - approvals
+  /api/v1/documents/{id}/content:
+    get:
+      description: Returns the current content of a document
+      parameters:
+      - description: Document UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_handler.contentResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get document content
+      tags:
+      - documents
+    put:
+      consumes:
+      - application/json
+      description: Updates the content of a document and creates a new version
+      parameters:
+      - description: Document UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Content update request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler.updateContentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_handler.versionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Update document content
+      tags:
+      - documents
+  /api/v1/documents/{id}/diff:
+    get:
+      consumes:
+      - application/json
+      description: Computes a diff between two versions of a document
+      parameters:
+      - description: Document UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: From version number
+        in: query
+        name: from
+        required: true
+        type: integer
+      - description: To version number
+        in: query
+        name: to
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get document diff
+      tags:
+      - documents
+  /api/v1/documents/{id}/reject:
+    post:
+      consumes:
+      - application/json
+      description: Casts a rejection vote on a document under review
+      parameters:
+      - description: Document UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Rejection comment
+        in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Reject a document
+      tags:
+      - approvals
+  /api/v1/documents/{id}/submit-for-review:
+    post:
+      consumes:
+      - application/json
+      description: Submits a draft document for approval review
+      parameters:
+      - description: Document UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_handler.approvalResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Submit document for review
+      tags:
+      - approvals
+  /api/v1/documents/{id}/versions:
+    get:
+      description: Returns all versions of a document
+      parameters:
+      - description: Document UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_handler.versionResponse'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: List document versions
+      tags:
+      - versions
+  /api/v1/documents/{id}/versions/{num}/content:
+    get:
+      description: Returns the content of a specific document version
+      parameters:
+      - description: Document UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Version number
+        in: path
+        name: num
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_handler.contentResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get version content
+      tags:
+      - versions
+  /api/v1/ous:
+    get:
+      consumes:
+      - application/json
+      description: Returns all organizational units
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_handler.ouResponse'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: List organizational units
+      tags:
+      - organizational-units
+    post:
+      consumes:
+      - application/json
+      description: Creates a new organizational unit with optional parent
+      parameters:
+      - description: OU to create
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler.createOURequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/internal_handler.ouResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create an organizational unit
+      tags:
+      - organizational-units
+  /api/v1/ous/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Deletes an organizational unit by ID
+      parameters:
+      - description: OU UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "409":
+          description: Conflict
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Delete an organizational unit
+      tags:
+      - organizational-units
+    get:
+      consumes:
+      - application/json
+      description: Returns a single organizational unit by ID
+      parameters:
+      - description: OU UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_handler.ouResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get an organizational unit
+      tags:
+      - organizational-units
+    put:
+      consumes:
+      - application/json
+      description: Updates the name and slug of an existing organizational unit
+      parameters:
+      - description: OU UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Fields to update
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler.updateOURequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_handler.ouResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Update an organizational unit
+      tags:
+      - organizational-units
+  /api/v1/ous/{id}/children:
+    get:
+      consumes:
+      - application/json
+      description: Returns all direct child organizational units of a given OU
+      parameters:
+      - description: Parent OU UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_handler.ouResponse'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: List children of an organizational unit
+      tags:
+      - organizational-units
+  /api/v1/templates:
+    get:
+      consumes:
+      - application/json
+      description: Returns all templates, optionally filtered by document type
+      parameters:
+      - description: Filter by document type
+        in: query
+        name: type
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_handler.templateResponse'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: List templates
+      tags:
+      - templates
+    post:
+      consumes:
+      - application/json
+      description: Creates a new document template and stores its content
+      parameters:
+      - description: Template to create
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler.createTemplateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/internal_handler.templateResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create a template
+      tags:
+      - templates
+  /api/v1/templates/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Deletes a template by ID
+      parameters:
+      - description: Template UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Delete a template
+      tags:
+      - templates
+    get:
+      consumes:
+      - application/json
+      description: Returns a single template by ID
+      parameters:
+      - description: Template UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_handler.templateResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get a template
+      tags:
+      - templates
+    put:
+      consumes:
+      - application/json
+      description: Updates an existing template's name, content, or default status
+      parameters:
+      - description: Template UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Fields to update
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler.updateTemplateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_handler.templateResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Update a template
+      tags:
+      - templates
+  /api/v1/templates/{id}/content:
+    get:
+      consumes:
+      - application/json
+      description: Returns the raw content of a template
+      parameters:
+      - description: Template UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_handler.templateContentResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get template content
+      tags:
+      - templates
+  /auth/callback:
+    get:
+      description: Handles the OIDC provider callback, exchanges the code for a token,
+        and creates a session
+      parameters:
+      - description: OAuth state parameter
+        in: query
+        name: state
+        required: true
+        type: string
+      - description: Authorization code
+        in: query
+        name: code
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Session token and user ID
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: OIDC callback
+      tags:
+      - auth
+  /auth/login:
+    get:
+      description: Redirects the user to the OIDC provider for authentication
+      produces:
+      - application/json
+      responses:
+        "307":
+          description: Redirect to OIDC provider
+      summary: Initiate OIDC login
+      tags:
+      - auth
+  /auth/me:
+    get:
+      description: Returns information about the currently authenticated user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get current user
+      tags:
+      - auth
+securityDefinitions:
+  ApiKeyAuth:
+    description: API Key (e.g. "ApiKey sdms_...")
+    in: header
+    name: Authorization
+    type: apiKey
+  BearerAuth:
+    description: JWT Bearer token (e.g. "Bearer eyJhbG...")
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

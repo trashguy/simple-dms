@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS approval_votes;
+DROP TABLE IF EXISTS approval_requests;
+DROP TABLE IF EXISTS approval_rules;
+DROP TABLE IF EXISTS document_number_sequences;
+DROP TABLE IF EXISTS document_versions;
+DROP TABLE IF EXISTS documents;
+DROP TABLE IF EXISTS templates;
+DROP TABLE IF EXISTS group_role_mappings;
+DROP TABLE IF EXISTS api_keys;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS ous;
+DROP EXTENSION IF EXISTS "pg_trgm";
+DROP EXTENSION IF EXISTS "uuid-ossp";

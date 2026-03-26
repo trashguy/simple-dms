@@ -1,0 +1,133 @@
+{{template "base" .}}
+
+{{define "title"}}{{.Data.Document.Title}} - Simple DMS{{end}}
+
+{{define "content"}}
+<div class="space-y-6">
+    <!-- Breadcrumb -->
+    <nav class="flex" aria-label="Breadcrumb">
+        <ol class="flex items-center space-x-2 text-sm text-gray-500">
+            <li><a href="/documents" class="hover:text-gray-700">Documents</a></li>
+            <li><span class="mx-1">/</span></li>
+            <li class="text-gray-900 font-medium">{{.Data.Document.DocNumber}}</li>
+        </ol>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Main Content -->
+        <div class="lg:col-span-2 space-y-6">
+            <div class="bg-white shadow rounded-lg">
+                <div class="px-6 py-5 border-b border-gray-200">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-900">{{.Data.Document.Title}}</h1>
+                            <p class="mt-1 text-sm text-gray-500">{{.Data.Document.DocNumber}}</p>
+                        </div>
+                        <div>{{template "status_badge" .Data.Document.Status}}</div>
+                    </div>
+                </div>
+                <div class="px-6 py-6">
+                    <div class="prose prose-blue max-w-none">
+                        {{.Data.Content | markdown}}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="space-y-6">
+            <!-- Metadata -->
+            <div class="bg-white shadow rounded-lg">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider">Document Details</h2>
+                </div>
+                <dl class="divide-y divide-gray-200">
+                    <div class="px-6 py-3 flex justify-between">
+                        <dt class="text-sm text-gray-500">Doc Number</dt>
+                        <dd class="text-sm font-medium text-gray-900">{{.Data.Document.DocNumber}}</dd>
+                    </div>
+                    <div class="px-6 py-3 flex justify-between">
+                        <dt class="text-sm text-gray-500">Type</dt>
+                        <dd class="text-sm font-medium text-gray-900">{{.Data.Document.Type | upper}}</dd>
+                    </div>
+                    <div class="px-6 py-3 flex justify-between">
+                        <dt class="text-sm text-gray-500">Status</dt>
+                        <dd>{{template "status_badge" .Data.Document.Status}}</dd>
+                    </div>
+                    <div class="px-6 py-3 flex justify-between">
+                        <dt class="text-sm text-gray-500">Organization</dt>
+                        <dd class="text-sm font-medium text-gray-900">{{.Data.Document.OUName}}</dd>
+                    </div>
+                    <div class="px-6 py-3 flex justify-between">
+                        <dt class="text-sm text-gray-500">Created By</dt>
+                        <dd class="text-sm font-medium text-gray-900">{{.Data.Document.CreatedByName}}</dd>
+                    </div>
+                    <div class="px-6 py-3 flex justify-between">
+                        <dt class="text-sm text-gray-500">Created</dt>
+                        <dd class="text-sm text-gray-900">{{.Data.Document.CreatedAt | formatDate}}</dd>
+                    </div>
+                    <div class="px-6 py-3 flex justify-between">
+                        <dt class="text-sm text-gray-500">Updated</dt>
+                        <dd class="text-sm text-gray-900">{{.Data.Document.UpdatedAt | formatDate}}</dd>
+                    </div>
+                    <div class="px-6 py-3 flex justify-between">
+                        <dt class="text-sm text-gray-500">Version</dt>
+                        <dd class="text-sm font-medium text-gray-900">v{{.Data.Document.Version}}</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <!-- Actions -->
+            <div class="bg-white shadow rounded-lg">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider">Actions</h2>
+                </div>
+                <div class="px-6 py-4 space-y-3">
+                    {{if eq .Data.Document.Status "draft"}}
+                    <a href="/documents/{{.Data.Document.ID}}/edit"
+                       class="w-full inline-flex justify-center items-center rounded-md bg-white px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50">
+                        Edit Document
+                    </a>
+                    <form method="POST" action="/documents/{{.Data.Document.ID}}/submit">
+                        <button type="submit"
+                                class="w-full inline-flex justify-center items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500">
+                            Submit for Review
+                        </button>
+                    </form>
+                    {{end}}
+                    {{if eq .Data.Document.Status "in_review"}}
+                    <a href="/approvals/{{.Data.ApprovalID}}"
+                       class="w-full inline-flex justify-center items-center rounded-md bg-green-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-green-500">
+                        Review / Approve
+                    </a>
+                    {{end}}
+                </div>
+            </div>
+
+            <!-- Version History -->
+            <div class="bg-white shadow rounded-lg">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider">Version History</h2>
+                </div>
+                <ul class="divide-y divide-gray-200">
+                    {{range .Data.Versions}}
+                    <li class="px-6 py-3">
+                        <a href="/documents/{{$.Data.Document.ID}}?version={{.Version}}" class="block hover:bg-gray-50 -mx-6 -my-3 px-6 py-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm font-medium text-blue-600">v{{.Version}}</span>
+                                <span class="text-xs text-gray-500">{{.CreatedAt | formatRelative}}</span>
+                            </div>
+                            {{if .ChangeNote}}
+                            <p class="mt-1 text-xs text-gray-500">{{.ChangeNote | truncate 80}}</p>
+                            {{end}}
+                        </a>
+                    </li>
+                    {{else}}
+                    <li class="px-6 py-4 text-sm text-gray-500 text-center">No version history.</li>
+                    {{end}}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}

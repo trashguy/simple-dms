@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: simple-dms
+  labels:
+    app.kubernetes.io/name: simple-dms
+    app.kubernetes.io/component: server
+    app.kubernetes.io/part-of: simple-dms
+    app.kubernetes.io/managed-by: kustomize
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: simple-dms
+    app.kubernetes.io/component: server
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
+    - name: metrics
+      port: 9090
+      targetPort: metrics
+      protocol: TCP

@@ -1,0 +1,145 @@
+{{template "base" .}}
+
+{{define "title"}}Review: {{.Data.Document.Title}} - Simple DMS{{end}}
+
+{{define "content"}}
+<div class="space-y-6">
+    <!-- Breadcrumb -->
+    <nav class="flex" aria-label="Breadcrumb">
+        <ol class="flex items-center space-x-2 text-sm text-gray-500">
+            <li><a href="/approvals" class="hover:text-gray-700">Approvals</a></li>
+            <li><span class="mx-1">/</span></li>
+            <li class="text-gray-900 font-medium">Review</li>
+        </ol>
+    </nav>
+
+    <!-- Document Header -->
+    <div class="bg-white shadow rounded-lg p-6">
+        <div class="flex items-start justify-between">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">{{.Data.Document.Title}}</h1>
+                <div class="mt-2 flex items-center space-x-4 text-sm text-gray-500">
+                    <span>{{.Data.Document.DocNumber}}</span>
+                    <span>{{.Data.Document.Type | upper}}</span>
+                    <span>v{{.Data.Document.Version}}</span>
+                    <span>Submitted by {{.Data.RequestedBy}}</span>
+                </div>
+            </div>
+            {{template "status_badge" .Data.Document.Status}}
+        </div>
+    </div>
+
+    <!-- Tabs: Diff / Full Document -->
+    <div class="bg-white shadow rounded-lg">
+        <div class="border-b border-gray-200">
+            <nav class="flex -mb-px">
+                <button type="button"
+                        onclick="showReviewTab('diff')"
+                        id="review-tab-diff"
+                        class="border-b-2 border-blue-500 py-3 px-6 text-sm font-medium text-blue-600">
+                    Changes (Diff)
+                </button>
+                <button type="button"
+                        onclick="showReviewTab('full')"
+                        id="review-tab-full"
+                        class="border-b-2 border-transparent py-3 px-6 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">
+                    Full Document
+                </button>
+            </nav>
+        </div>
+
+        <!-- Diff View -->
+        <div id="diff-pane" class="p-6">
+            {{if .Data.Diff}}
+            <div class="space-y-4">
+                {{range .Data.Diff.Hunks}}
+                <div class="rounded-lg border border-gray-200 overflow-hidden">
+                    <div class="bg-gray-100 px-4 py-2 text-xs font-mono text-gray-600 border-b border-gray-200">
+                        {{.Header}}
+                    </div>
+                    <div class="font-mono text-sm">
+                        {{range .Lines}}
+                        <div class="flex {{if eq .Op "insert"}}bg-green-50{{else if eq .Op "delete"}}bg-red-50{{else}}bg-white{{end}}">
+                            <span class="select-none px-3 py-0.5 text-gray-400 text-right w-12 border-r border-gray-200 flex-shrink-0">{{.Number}}</span>
+                            <span class="px-3 py-0.5 whitespace-pre-wrap flex-1
+                                {{- if eq .Op "insert"}} text-green-800
+                                {{- else if eq .Op "delete"}} text-red-800
+                                {{- else}} text-gray-700
+                                {{- end}}">{{if eq .Op "insert"}}+{{else if eq .Op "delete"}}-{{else}} {{end}} {{.Content}}</span>
+                        </div>
+                        {{end}}
+                    </div>
+                </div>
+                {{end}}
+                <div class="text-sm text-gray-500 pt-2">
+                    <span class="text-green-600 font-medium">+{{.Data.Diff.Additions}} additions</span>,
+                    <span class="text-red-600 font-medium">-{{.Data.Diff.Deletions}} deletions</span>
+                </div>
+            </div>
+            {{else}}
+            <p class="text-sm text-gray-500 italic">No previous version to compare. This is the initial version.</p>
+            {{end}}
+        </div>
+
+        <!-- Full Document View -->
+        <div id="full-pane" class="p-6 hidden">
+            <div class="prose prose-blue max-w-none">
+                {{.Data.Content | markdown}}
+            </div>
+        </div>
+    </div>
+
+    <!-- Approve / Reject Form -->
+    <div class="bg-white shadow rounded-lg p-6">
+        <h2 class="text-lg font-semibold text-gray-900 mb-4">Submit Your Decision</h2>
+        <div class="space-y-4">
+            <div>
+                <label for="comment" class="block text-sm font-medium text-gray-700">Comment</label>
+                <textarea name="comment" id="comment" rows="4"
+                          class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm px-3 py-2 border"
+                          placeholder="Add a comment about your decision (optional for approval, required for rejection)..."></textarea>
+            </div>
+            <div class="flex items-center justify-end space-x-3">
+                <button type="button"
+                        hx-post="/approvals/{{.Data.Approval.ID}}/reject"
+                        hx-include="#comment"
+                        hx-confirm="Are you sure you want to reject this document?"
+                        class="inline-flex items-center rounded-md bg-red-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500">
+                    Reject
+                </button>
+                <button type="button"
+                        hx-post="/approvals/{{.Data.Approval.ID}}/approve"
+                        hx-include="#comment"
+                        class="inline-flex items-center rounded-md bg-green-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-green-500">
+                    Approve
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function showReviewTab(tab) {
+    const diffPane = document.getElementById('diff-pane');
+    const fullPane = document.getElementById('full-pane');
+    const tabDiff = document.getElementById('review-tab-diff');
+    const tabFull = document.getElementById('review-tab-full');
+
+    if (tab === 'diff') {
+        diffPane.classList.remove('hidden');
+        fullPane.classList.add('hidden');
+        tabDiff.classList.add('border-blue-500', 'text-blue-600');
+        tabDiff.classList.remove('border-transparent', 'text-gray-500');
+        tabFull.classList.remove('border-blue-500', 'text-blue-600');
+        tabFull.classList.add('border-transparent', 'text-gray-500');
+    } else {
+        diffPane.classList.add('hidden');
+        fullPane.classList.remove('hidden');
+        tabFull.classList.add('border-blue-500', 'text-blue-600');
+        tabFull.classList.remove('border-transparent', 'text-gray-500');
+        tabDiff.classList.remove('border-blue-500', 'text-blue-600');
+        tabDiff.classList.add('border-transparent', 'text-gray-500');
+    }
+}
+</script>
+{{end}}

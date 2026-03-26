@@ -1,0 +1,23 @@
+{{range .Data.Approvals}}
+<tr class="hover:bg-gray-50">
+    <td class="px-6 py-4 whitespace-nowrap">
+        <div>
+            <a href="/documents/{{.DocID}}" class="text-sm font-medium text-blue-600 hover:text-blue-900">{{.DocTitle}}</a>
+            <p class="text-xs text-gray-500">{{.DocNumber}}</p>
+        </div>
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{.DocType | upper}}</td>
+    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{.RequestedBy}}</td>
+    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{.CreatedAt | formatRelative}}</td>
+    <td class="px-6 py-4 whitespace-nowrap text-sm">
+        <a href="/approvals/{{.ID}}"
+           class="inline-flex items-center rounded-md bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700 hover:bg-blue-100">
+            Review
+        </a>
+    </td>
+</tr>
+{{else}}
+<tr>
+    <td colspan="5" class="px-6 py-8 text-center text-sm text-gray-500">No pending approvals.</td>
+</tr>
+{{end}}

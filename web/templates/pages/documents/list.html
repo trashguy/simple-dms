@@ -1,0 +1,132 @@
+{{template "base" .}}
+
+{{define "title"}}Documents - Simple DMS{{end}}
+
+{{define "content"}}
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex items-center justify-between">
+        <h1 class="text-2xl font-bold text-gray-900">Documents</h1>
+        <a href="/documents/new"
+           class="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500">
+            <svg class="mr-1.5 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+            </svg>
+            New Document
+        </a>
+    </div>
+
+    <!-- Filters -->
+    <div class="bg-white shadow rounded-lg p-4">
+        <form id="document-filters" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div class="lg:col-span-2">
+                <label for="search" class="sr-only">Search</label>
+                <input type="text" name="q" id="search" placeholder="Search documents..."
+                       value="{{.Data.Query}}"
+                       hx-get="/documents"
+                       hx-trigger="input changed delay:300ms"
+                       hx-target="#document-table-body"
+                       hx-push-url="true"
+                       hx-include="#document-filters"
+                       class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm px-3 py-2 border">
+            </div>
+            <div>
+                <label for="ou" class="sr-only">Organization Unit</label>
+                <select name="ou_id" id="ou"
+                        hx-get="/documents"
+                        hx-trigger="change"
+                        hx-target="#document-table-body"
+                        hx-push-url="true"
+                        hx-include="#document-filters"
+                        class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm px-3 py-2 border">
+                    <option value="">All OUs</option>
+                    {{range .Data.OUs}}
+                    <option value="{{.ID}}" {{if eq .ID $.Data.SelectedOU}}selected{{end}}>{{.Name}}</option>
+                    {{end}}
+                </select>
+            </div>
+            <div>
+                <label for="type" class="sr-only">Type</label>
+                <select name="type" id="type"
+                        hx-get="/documents"
+                        hx-trigger="change"
+                        hx-target="#document-table-body"
+                        hx-push-url="true"
+                        hx-include="#document-filters"
+                        class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm px-3 py-2 border">
+                    <option value="">All Types</option>
+                    <option value="sop" {{if eq .Data.SelectedType "sop"}}selected{{end}}>SOP</option>
+                    <option value="runbook" {{if eq .Data.SelectedType "runbook"}}selected{{end}}>Runbook</option>
+                    <option value="dr" {{if eq .Data.SelectedType "dr"}}selected{{end}}>DR</option>
+                    <option value="policy" {{if eq .Data.SelectedType "policy"}}selected{{end}}>Policy</option>
+                </select>
+            </div>
+            <div>
+                <label for="status" class="sr-only">Status</label>
+                <select name="status" id="status"
+                        hx-get="/documents"
+                        hx-trigger="change"
+                        hx-target="#document-table-body"
+                        hx-push-url="true"
+                        hx-include="#document-filters"
+                        class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm px-3 py-2 border">
+                    <option value="">All Statuses</option>
+                    <option value="draft" {{if eq .Data.SelectedStatus "draft"}}selected{{end}}>Draft</option>
+                    <option value="in_review" {{if eq .Data.SelectedStatus "in_review"}}selected{{end}}>In Review</option>
+                    <option value="approved" {{if eq .Data.SelectedStatus "approved"}}selected{{end}}>Approved</option>
+                    <option value="superseded" {{if eq .Data.SelectedStatus "superseded"}}selected{{end}}>Superseded</option>
+                    <option value="archived" {{if eq .Data.SelectedStatus "archived"}}selected{{end}}>Archived</option>
+                </select>
+            </div>
+        </form>
+    </div>
+
+    <!-- Documents Table -->
+    <div class="bg-white shadow rounded-lg overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Doc Number</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">OU</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Updated</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="document-table-body" class="bg-white divide-y divide-gray-200">
+                    {{range .Data.Documents}}
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-blue-600">
+                            <a href="/documents/{{.ID}}">{{.DocNumber}}</a>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            <a href="/documents/{{.ID}}" class="hover:text-blue-600">{{.Title | truncate 60}}</a>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{.Type | upper}}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">{{template "status_badge" .Status}}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{.OUName}}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{.UpdatedAt | formatRelative}}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">
+                            <a href="/documents/{{.ID}}" class="text-blue-600 hover:text-blue-900">View</a>
+                            {{if eq .Status "draft"}}
+                            <a href="/documents/{{.ID}}/edit" class="ml-3 text-gray-600 hover:text-gray-900">Edit</a>
+                            {{end}}
+                        </td>
+                    </tr>
+                    {{else}}
+                    <tr>
+                        <td colspan="7" class="px-6 py-8 text-center text-sm text-gray-500">No documents found.</td>
+                    </tr>
+                    {{end}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    {{template "pagination" .Data.Pagination}}
+</div>
+{{end}}

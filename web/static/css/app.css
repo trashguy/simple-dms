@@ -1,0 +1,80 @@
+/* Simple DMS - Custom Styles */
+
+/* Prose styles for rendered markdown */
+.prose { max-width: none; line-height: 1.75; }
+.prose h1 { font-size: 2em; font-weight: 700; margin-top: 1.5em; margin-bottom: 0.5em; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.3em; }
+.prose h2 { font-size: 1.5em; font-weight: 600; margin-top: 1.5em; margin-bottom: 0.5em; }
+.prose h3 { font-size: 1.25em; font-weight: 600; margin-top: 1.25em; margin-bottom: 0.5em; }
+.prose p { margin-top: 0.75em; margin-bottom: 0.75em; }
+.prose ul, .prose ol { margin-top: 0.5em; margin-bottom: 0.5em; padding-left: 1.5em; }
+.prose ul { list-style-type: disc; }
+.prose ol { list-style-type: decimal; }
+.prose li { margin-top: 0.25em; margin-bottom: 0.25em; }
+.prose code { background-color: #f3f4f6; padding: 0.125em 0.25em; border-radius: 0.25em; font-size: 0.875em; }
+.prose pre { background-color: #1f2937; color: #f9fafb; padding: 1em; border-radius: 0.5em; overflow-x: auto; margin: 1em 0; }
+.prose pre code { background: none; padding: 0; font-size: 0.875em; }
+.prose table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+.prose th, .prose td { border: 1px solid #e5e7eb; padding: 0.5em 0.75em; text-align: left; }
+.prose th { background-color: #f9fafb; font-weight: 600; }
+.prose blockquote { border-left: 4px solid #3b82f6; padding-left: 1em; color: #6b7280; margin: 1em 0; }
+.prose a { color: #2563eb; text-decoration: underline; }
+.prose hr { border-top: 1px solid #e5e7eb; margin: 2em 0; }
+.prose img { max-width: 100%; border-radius: 0.5em; }
+
+/* Dark mode prose */
+.dark .prose { color: #e5e7eb; }
+.dark .prose h1, .dark .prose h2, .dark .prose h3 { color: #f9fafb; }
+.dark .prose h1 { border-bottom-color: #374151; }
+.dark .prose code { background-color: #374151; color: #e5e7eb; }
+.dark .prose th, .dark .prose td { border-color: #4b5563; }
+.dark .prose th { background-color: #374151; color: #e5e7eb; }
+.dark .prose blockquote { color: #9ca3af; }
+.dark .prose a { color: #60a5fa; }
+.dark .prose hr { border-top-color: #4b5563; }
+
+/* Dark mode common overrides for Tailwind classes used in templates */
+.dark .bg-white { background-color: #1f2937 !important; }
+.dark .border-gray-200 { border-color: #374151 !important; }
+.dark .border-gray-100 { border-color: #374151 !important; }
+.dark .text-gray-900 { color: #f9fafb !important; }
+.dark .text-gray-700 { color: #d1d5db !important; }
+.dark .text-gray-600 { color: #9ca3af !important; }
+.dark .text-gray-500 { color: #9ca3af !important; }
+.dark .bg-gray-50 { background-color: #111827 !important; }
+.dark .bg-gray-100 { background-color: #1f2937 !important; }
+.dark .hover\:bg-gray-50:hover { background-color: #374151 !important; }
+.dark .shadow { box-shadow: 0 1px 3px rgba(0,0,0,0.3) !important; }
+.dark .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.3) !important; }
+
+/* Dark mode form elements */
+.dark input, .dark select, .dark textarea {
+    background-color: #374151;
+    border-color: #4b5563;
+    color: #f9fafb;
+}
+.dark input::placeholder, .dark textarea::placeholder { color: #9ca3af; }
+
+/* Diff styles */
+.diff-insert { background-color: #dcfce7; }
+.diff-delete { background-color: #fee2e2; }
+.diff-equal { background-color: transparent; }
+.diff-hunk-header { background-color: #f0f9ff; color: #1e40af; font-family: monospace; font-size: 0.875em; }
+
+/* Dark mode diff */
+.dark .diff-insert { background-color: rgba(34, 197, 94, 0.15); }
+.dark .diff-delete { background-color: rgba(239, 68, 68, 0.15); }
+
+/* Flash message animation */
+.flash-enter { animation: flash-in 0.3s ease-out; }
+@keyframes flash-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Navigation active state */
+.nav-active { border-bottom: 2px solid #3b82f6; color: #1d4ed8; }
+
+/* Loading indicator for HTMX */
+.htmx-indicator { display: none; }
+.htmx-request .htmx-indicator { display: inline-block; }
+.htmx-request.htmx-indicator { display: inline-block; }

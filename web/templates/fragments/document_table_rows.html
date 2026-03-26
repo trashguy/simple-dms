@@ -1,0 +1,32 @@
+{{range .Data.Documents}}
+<tr class="hover:bg-gray-50">
+    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-blue-600">
+        <a href="/documents/{{.ID}}">{{.DocNumber}}</a>
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+        <a href="/documents/{{.ID}}" class="hover:text-blue-600">{{.Title | truncate 60}}</a>
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{.Type | upper}}</td>
+    <td class="px-6 py-4 whitespace-nowrap">{{template "status_badge" .Status}}</td>
+    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{.OUName}}</td>
+    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{.UpdatedAt | formatRelative}}</td>
+    <td class="px-6 py-4 whitespace-nowrap text-sm">
+        <a href="/documents/{{.ID}}" class="text-blue-600 hover:text-blue-900">View</a>
+        {{if eq .Status "draft"}}
+        <a href="/documents/{{.ID}}/edit" class="ml-3 text-gray-600 hover:text-gray-900">Edit</a>
+        {{end}}
+    </td>
+</tr>
+{{else}}
+<tr>
+    <td colspan="7" class="px-6 py-8 text-center text-sm text-gray-500">No documents found.</td>
+</tr>
+{{end}}
+
+{{if .Data.Pagination}}
+<tr>
+    <td colspan="7">
+        {{template "pagination" .Data.Pagination}}
+    </td>
+</tr>
+{{end}}

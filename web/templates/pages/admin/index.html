@@ -1,0 +1,59 @@
+{{template "base" .}}
+
+{{define "title"}}Admin - Simple DMS{{end}}
+
+{{define "content"}}
+<div class="space-y-6">
+    <div>
+        <h1 class="text-2xl font-bold text-gray-900">Administration</h1>
+        <p class="mt-1 text-sm text-gray-500">System configuration and management settings.</p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- API Keys -->
+        <a href="/admin/api-keys" class="block bg-white shadow rounded-lg p-6 hover:shadow-md transition-shadow group">
+            <div class="flex items-center space-x-4">
+                <div class="flex-shrink-0 rounded-lg bg-blue-50 p-3">
+                    <svg class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 group-hover:text-blue-600">API Keys</h3>
+                    <p class="mt-1 text-sm text-gray-500">Manage API keys for programmatic access</p>
+                </div>
+            </div>
+        </a>
+
+        <!-- Approval Rules -->
+        <a href="/admin/approval-rules" class="block bg-white shadow rounded-lg p-6 hover:shadow-md transition-shadow group">
+            <div class="flex items-center space-x-4">
+                <div class="flex-shrink-0 rounded-lg bg-green-50 p-3">
+                    <svg class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 group-hover:text-blue-600">Approval Rules</h3>
+                    <p class="mt-1 text-sm text-gray-500">Configure document approval workflows</p>
+                </div>
+            </div>
+        </a>
+
+        <!-- Role Mappings -->
+        <a href="/admin/role-mappings" class="block bg-white shadow rounded-lg p-6 hover:shadow-md transition-shadow group">
+            <div class="flex items-center space-x-4">
+                <div class="flex-shrink-0 rounded-lg bg-purple-50 p-3">
+                    <svg class="h-6 w-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 group-hover:text-blue-600">Role Mappings</h3>
+                    <p class="mt-1 text-sm text-gray-500">Map SSO groups to application roles</p>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+{{end}}

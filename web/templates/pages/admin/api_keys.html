@@ -1,0 +1,105 @@
+{{template "base" .}}
+
+{{define "title"}}API Keys - Admin - Simple DMS{{end}}
+
+{{define "content"}}
+<div class="space-y-6">
+    <!-- Breadcrumb -->
+    <nav class="flex" aria-label="Breadcrumb">
+        <ol class="flex items-center space-x-2 text-sm text-gray-500">
+            <li><a href="/admin" class="hover:text-gray-700">Admin</a></li>
+            <li><span class="mx-1">/</span></li>
+            <li class="text-gray-900 font-medium">API Keys</li>
+        </ol>
+    </nav>
+
+    <h1 class="text-2xl font-bold text-gray-900">API Keys</h1>
+
+    <!-- Create Form -->
+    <div class="bg-white shadow rounded-lg p-6">
+        <h2 class="text-lg font-semibold text-gray-900 mb-4">Create New API Key</h2>
+        <form method="POST" action="/admin/api-keys" class="space-y-4">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                    <input type="text" name="name" id="name" required
+                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm px-3 py-2 border"
+                           placeholder="e.g. CI/CD Pipeline">
+                </div>
+                <div>
+                    <label for="user_id" class="block text-sm font-medium text-gray-700">User ID</label>
+                    <input type="text" name="user_id" id="user_id" required
+                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm px-3 py-2 border"
+                           placeholder="User UUID">
+                </div>
+                <div>
+                    <label for="scopes" class="block text-sm font-medium text-gray-700">Scopes</label>
+                    <input type="text" name="scopes" id="scopes"
+                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm px-3 py-2 border"
+                           placeholder="read,write">
+                </div>
+                <div>
+                    <label for="expires_in_days" class="block text-sm font-medium text-gray-700">Expires (days)</label>
+                    <input type="number" name="expires_in_days" id="expires_in_days" min="1" max="365" value="90"
+                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm px-3 py-2 border">
+                </div>
+            </div>
+            <div class="flex justify-end">
+                <button type="submit"
+                        class="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500">
+                    Create API Key
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- API Keys Table -->
+    <div class="bg-white shadow rounded-lg overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prefix</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Scopes</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Expires</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Created</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    {{range .Data.APIKeys}}
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{.Name}}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-mono">{{.Prefix}}...</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{.UserName}}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            {{range .Scopes}}
+                            <span class="inline-flex items-center rounded bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600 mr-1">{{.}}</span>
+                            {{end}}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{.ExpiresAt | formatDate}}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{.CreatedAt | formatRelative}}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">
+                            <button type="button"
+                                    hx-delete="/admin/api-keys/{{.ID}}"
+                                    hx-confirm="Are you sure you want to revoke this API key? This action cannot be undone."
+                                    hx-target="closest tr"
+                                    hx-swap="outerHTML"
+                                    class="text-red-600 hover:text-red-900 font-medium">
+                                Revoke
+                            </button>
+                        </td>
+                    </tr>
+                    {{else}}
+                    <tr>
+                        <td colspan="7" class="px-6 py-8 text-center text-sm text-gray-500">No API keys configured.</td>
+                    </tr>
+                    {{end}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{{end}}

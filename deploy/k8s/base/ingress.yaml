@@ -1,0 +1,28 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: simple-dms
+  labels:
+    app.kubernetes.io/name: simple-dms
+    app.kubernetes.io/component: server
+    app.kubernetes.io/part-of: simple-dms
+    app.kubernetes.io/managed-by: kustomize
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - dms.example.com
+      secretName: simple-dms-tls
+  rules:
+    - host: dms.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: simple-dms
+                port:
+                  name: http

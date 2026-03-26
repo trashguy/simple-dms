@@ -1,0 +1,33 @@
+{{if .Hunks}}
+{{range .Hunks}}
+<div class="rounded-lg border border-gray-200 overflow-hidden mb-4">
+    <div class="bg-gray-100 px-4 py-2 text-xs font-mono text-gray-600 border-b border-gray-200">
+        {{.Header}}
+    </div>
+    <div class="font-mono text-sm">
+        {{range .Lines}}
+        <div class="flex {{if eq .Op "insert"}}bg-green-50{{else if eq .Op "delete"}}bg-red-50{{else}}bg-white{{end}}">
+            <span class="select-none px-2 py-0.5 text-gray-400 text-right w-10 border-r border-gray-200 flex-shrink-0 text-xs">
+                {{if .OldLineNum}}{{.OldLineNum}}{{end}}
+            </span>
+            <span class="select-none px-2 py-0.5 text-gray-400 text-right w-10 border-r border-gray-200 flex-shrink-0 text-xs">
+                {{if .NewLineNum}}{{.NewLineNum}}{{end}}
+            </span>
+            <span class="px-3 py-0.5 whitespace-pre-wrap flex-1
+                {{- if eq .Op "insert"}} text-green-800
+                {{- else if eq .Op "delete"}} text-red-800
+                {{- else}} text-gray-700
+                {{- end}}">{{if eq .Op "insert"}}+{{else if eq .Op "delete"}}-{{else}} {{end}} {{.Content}}</span>
+        </div>
+        {{end}}
+    </div>
+</div>
+{{end}}
+
+<div class="text-sm text-gray-500 pt-2">
+    <span class="text-green-600 font-medium">+{{.Additions}} additions</span>,
+    <span class="text-red-600 font-medium">-{{.Deletions}} deletions</span>
+</div>
+{{else}}
+<p class="text-sm text-gray-500 italic">No changes detected.</p>
+{{end}}
